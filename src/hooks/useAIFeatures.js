@@ -17,9 +17,6 @@ export const useAIFeatures = (setCode, setIsLoading, setIsStreaming, selectedLan
         setIsLoading(true);
         setIsAILoading(true);
 
-
-
-
         try {
             const result = await generateAICode(bgmodePrompt, selectedLanguage);
 
@@ -33,6 +30,7 @@ export const useAIFeatures = (setCode, setIsLoading, setIsStreaming, selectedLan
             );
         } catch (error) {
             console.error("AI generation failed:", error);
+            showAlert(`AI generation failed: ${error.message}`, "error");
         } finally {
             setIsLoading(false);
             setIsAILoading(false);
@@ -42,7 +40,6 @@ export const useAIFeatures = (setCode, setIsLoading, setIsStreaming, selectedLan
     const handleAIEdit = async (fullCode, selectedCode, editSuggestion, language) => {
         setIsLoading(true);
 
-
         try {
             const response = await editCodeWithAI({
                 fullCode,
@@ -51,8 +48,8 @@ export const useAIFeatures = (setCode, setIsLoading, setIsStreaming, selectedLan
                 language,
             });
 
-            if (!response?.code) {
-                throw new Error("Invalid response format from API");
+            if (!response?.success || !response?.code) {
+                throw new Error(response?.error || "Invalid response from AI");
             }
 
             await streamCodeToEditor(
@@ -64,9 +61,9 @@ export const useAIFeatures = (setCode, setIsLoading, setIsStreaming, selectedLan
             );
         } catch (error) {
             console.error("AI edit failed:", error);
+            showAlert(`AI edit failed: ${error.message}`, "error");
         } finally {
             setIsLoading(false);
-
         }
     };
 

@@ -65,7 +65,7 @@ export const generateAICode = async (prompt, language) => {
 
   const result = await response.json();
   if (!result.success) {
-    throw new Error("Failed to generate code");
+    throw new Error(result.error || "Failed to generate code");
   }
   return result;
 };
@@ -139,7 +139,10 @@ export const editCodeWithAI = async ({ fullCode, selectedCode, editSuggestion, l
     }),
   });
 
-  if (!response.ok) throw new Error('API request failed');
+  if (!response.ok) {
+    const errData = await response.json().catch(() => ({}));
+    throw new Error(errData.error || 'AI edit request failed');
+  }
   
   return await response.json();
 };
