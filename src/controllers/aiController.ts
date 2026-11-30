@@ -223,8 +223,19 @@ async function editCode(req: Request, res: Response): Promise<void> {
             return;
         }
 
-        // Replace the selected portion in the full code
-        const updatedCode = fullCode.replace(selectedCode, editedPortion);
+        // Replace the selected portion in the full code (safe literal replacement)
+        const index = fullCode.indexOf(selectedCode);
+        if (index === -1) {
+            res.status(400).json({
+                success: false,
+                error: 'Selected code not found in full code'
+            });
+            return;
+        }
+        const updatedCode =
+            fullCode.slice(0, index) +
+            editedPortion +
+            fullCode.slice(index + selectedCode.length);
 
         const promptTokens = result.response.usageMetadata?.promptTokenCount || 0;
         const totalTokens = result.response.usageMetadata?.totalTokenCount || 0;
