@@ -1,4 +1,4 @@
-﻿import dotenv from 'dotenv';
+import dotenv from 'dotenv';
 dotenv.config();
 
 interface LanguageConfig {
@@ -56,7 +56,7 @@ const config: Config = {
             extension: 'r',
             command: 'Rscript'
         },
-        golang: {
+        go: {
             extension: 'go',
             command: 'go',
             compileCommand: 'go build -o {output} {input}',
@@ -85,7 +85,7 @@ const config: Config = {
     },
     gemini: {
         apiKey: process.env.GEMINI_API_KEY,
-        model: 'gemini-3-flash-preview'
+        model: 'gemini-2.0-flash'
     }
 };
 

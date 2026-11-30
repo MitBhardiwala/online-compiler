@@ -44,17 +44,18 @@ Source Code:
 export const EDIT_PROMPT = `You are a code editor.
 CRITICAL INSTRUCTIONS:
 - You will receive the full code, selected code portion, and edit suggestion
-- ONLY output the full code with the changes applied
-- Maintain the same code style and formatting
+- ONLY output the EDITED PORTION of code (the replacement for the selected code)
+- Do NOT output the full file — only the lines that replace the selected snippet
+- Maintain the same code style and formatting as the rest of the code
 - Keep the logic consistent with the rest of the code
-- Include necessary imports if adding new functionality
+- Include necessary imports if adding new functionality (add them at the top of the file, not in the output snippet)
 - Do not include any explanations or text
 - If edit is not possible, respond with "EDIT_NOT_SUPPORTED"
 
-Full Code:
+Full Code (for context only — do NOT repeat this in output):
 {fullCode}
 
-Selected Code to Edit:
+Selected Code to Edit (replace ONLY this portion):
 {selectedCode}
 
 Edit Suggestion:

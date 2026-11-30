@@ -223,7 +223,7 @@ async function editCode(req: Request, res: Response): Promise<void> {
             return;
         }
 
-        // Replace the selected portion in the full code (safe literal replacement)
+        // The AI returns only the edited portion — splice it back into the full code
         const index = fullCode.indexOf(selectedCode);
         if (index === -1) {
             res.status(400).json({
